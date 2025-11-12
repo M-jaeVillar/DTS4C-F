@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Tracking System (DTS) - User Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content-wrapper {
+            display: flex;
+        }
+
+        nav {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 1rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        nav h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #34495e;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        nav ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #34495e;
+        }
+
+        nav ul ul {
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        nav ul ul li a {
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .step {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        .step h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .figure {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .figure-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .troubleshooting-item {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+
+        .troubleshooting-item strong {
+            color: #dc3545;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .version-info {
+            background-color: #e9ecef;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .notes {
+            background-color: #fff3cd;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 2rem;
+        }
+
+        .notes ul {
+            margin-left: 1.5rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 2rem 0;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table th, table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #667eea;
+            color: white;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        @media print {
+            nav {
+                display: none;
+            }
+            .content-wrapper {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            main {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Document Tracking System (DTS)</h1>
+            <p>User Manual</p>
+        </header>
+
+        <div class="content-wrapper">
+            <nav>
+                <h2>Table of Contents</h2>
+                <ul>
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#login-process">Login Process</a></li>
+                    <li><a href="#owner-features">Owner Features</a>
+                        <ul>
+                            <li><a href="#uploading-document">Uploading a Document</a></li>
+                            <li><a href="#viewing-documents">Viewing My Documents</a></li>
+                            <li><a href="#managing-documents">Managing Documents</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#additional-features">Additional Features</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#contact-support">Contact and Support</a></li>
+                </ul>
+            </nav>
+
+            <main>
+                <section id="introduction">
+                    <h2>Introduction</h2>
+                    <p>The Document Tracking System (DTS) is a web-based platform designed for managing, tracking, and monitoring documents and their movement across various departments within an organization. This manual will guide you through the step-by-step process of using the system.</p>
+
+                    <h3>System Requirements</h3>
+                    <ul>
+                        <li>A modern web browser (Chrome, Firefox, Edge, or Safari)</li>
+                        <li>Internet connection</li>
+                        <li>Valid user account credentials</li>
+                    </ul>
+
+                    <h3>User Roles</h3>
+                    <p>The system supports different user roles:</p>
+                    <ul>
+                        <li><strong>Owner</strong>: Can upload, send, and manage documents</li>
+                        <li><strong>Handler</strong>: Processes and routes documents</li>
+                        <li><strong>Admin</strong>: Manages users and departments</li>
+                        <li><strong>Auditor</strong>: Views audit logs and system activities</li>
+                    </ul>
+                </section>
+
+                <hr>
+
+                <section id="getting-started">
+                    <h2>Getting Started</h2>
+                    <p>Before you can use the Document Tracking System, you need:</p>
+                    <ol>
+                        <li>A valid user account created by an administrator</li>
+                        <li>Your login credentials (email and password)</li>
+                        <li>Access to the system URL</li>
+                    </ol>
+                </section>
+
+                <hr>
+
+                <section id="login-process">
+                    <h2>Login Process</h2>
+
+                    <div class="step">
+                        <h4>Step 1: Access the Login Page</h4>
+                        <ol>
+                            <li>Open your web browser</li>
+                            <li>Navigate to the Document Tracking System URL</li>
+                            <li>You will be automatically redirected to the login page</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/login-page.png" alt="Login Page">
+                            <p class="figure-caption">Figure 1: Document Tracking System Login Page</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Enter Your Credentials</h4>
+                        <ol>
+                            <li>Locate the <strong>EMAIL</strong> field</li>
+                            <li>Enter your registered email address</li>
+                            <li>Locate the <strong>PASSWORD</strong> field</li>
+                            <li>Enter your password</li>
+                            <li>Click the eye icon to toggle password visibility if needed</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/login-form.png" alt="Login Form">
+                            <p class="figure-caption">Figure 2: Login Form with Email and Password Fields</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Accept Terms and Conditions</h4>
+                        <ol>
+                            <li>Scroll through the Terms of Service and End-User Agreement by clicking the link</li>
+                            <li>Read the terms carefully</li>
+                            <li>Check the checkbox: <strong>"I agree to the Terms of Service and End-User Agreement"</strong></li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/terms-checkbox.png" alt="Terms Checkbox">
+                            <p class="figure-caption">Figure 3: Terms and Conditions Checkbox</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 4: Click Login Button</h4>
+                        <ol>
+                            <li>Click the <strong>Login</strong> button</li>
+                            <li>Wait for the system to authenticate your credentials</li>
+                            <li>Upon successful login, you will be redirected to your dashboard</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/login-button.png" alt="Login Button">
+                            <p class="figure-caption">Figure 4: Login Button</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 5: Dashboard Access</h4>
+                        <p>After successful login, you will be redirected to your role-specific dashboard:</p>
+                        <ul>
+                            <li><strong>Owner Dashboard</strong>: Shows document management options</li>
+                            <li><strong>Handler Dashboard</strong>: Shows document processing options</li>
+                            <li><strong>Admin Dashboard</strong>: Shows user and department management</li>
+                            <li><strong>Auditor Dashboard</strong>: Shows audit log access</li>
+                        </ul>
+                        <div class="figure">
+                            <img src="images/manual/owner-dashboard.png" alt="Owner Dashboard">
+                            <p class="figure-caption">Figure 5: Owner Dashboard After Login</p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="owner-features">
+                    <h2>Owner Features</h2>
+                    <p>As an <strong>Owner</strong>, you have the capability to upload, manage, and track documents. This section covers the main features available to owners.</p>
+                </section>
+
+                <hr>
+
+                <section id="uploading-document">
+                    <h2>Uploading a Document</h2>
+
+                    <div class="step">
+                        <h4>Step 1: Navigate to Document Upload</h4>
+                        <ol>
+                            <li>From your Owner Dashboard, locate the <strong>"Register New Document"</strong> section or button</li>
+                            <li>Click on the upload/register document option</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/register-document-button.png" alt="Register Document Button">
+                            <p class="figure-caption">Figure 6: Register New Document Button on Dashboard</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Fill in Document Information</h4>
+                        <p>The document registration form will appear. Fill in the following required fields:</p>
+                        
+                        <p><strong>1. Title</strong>: Enter a descriptive title for your document</p>
+                        <ul>
+                            <li>Example: "Quarterly Financial Report Q4 2024"</li>
+                        </ul>
+                        <div class="figure">
+                            <img src="images/manual/document-title-field.png" alt="Document Title Field">
+                            <p class="figure-caption">Figure 7: Document Title Input Field</p>
+                        </div>
+
+                        <p><strong>2. Document Type</strong>: Select or enter the type of document</p>
+                        <ul>
+                            <li>Examples: Report, Memo, Letter, Form, etc.</li>
+                        </ul>
+                        <div class="figure">
+                            <img src="images/manual/document-type-field.png" alt="Document Type Field">
+                            <p class="figure-caption">Figure 8: Document Type Selection</p>
+                        </div>
+
+                        <p><strong>3. Description</strong>: (Optional) Add any additional details about the document</p>
+                        <div class="figure">
+                            <img src="images/manual/document-description-field.png" alt="Document Description Field">
+                            <p class="figure-caption">Figure 9: Document Description Text Area</p>
+                        </div>
+
+                        <p><strong>4. Purpose</strong>: Enter the purpose of sending this document</p>
+                        <ul>
+                            <li>Example: "For review and approval"</li>
+                        </ul>
+                        <div class="figure">
+                            <img src="images/manual/document-purpose-field.png" alt="Document Purpose Field">
+                            <p class="figure-caption">Figure 10: Document Purpose Input Field</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Select Receiving Department</h4>
+                        <ol>
+                            <li>Click on the <strong>Receiving Department</strong> dropdown</li>
+                            <li>Select the department that should receive this document</li>
+                            <li>Note: The Administration department is excluded from the list</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/receiving-department.png" alt="Receiving Department Dropdown">
+                            <p class="figure-caption">Figure 11: Receiving Department Selection</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 4: Select Recipient Owner</h4>
+                        <ol>
+                            <li>After selecting a receiving department, the <strong>Recipient Owner</strong> dropdown will populate</li>
+                            <li>Click on the <strong>Recipient Owner</strong> dropdown</li>
+                            <li>Select the specific owner in the receiving department who should receive the document</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/recipient-owner.png" alt="Recipient Owner Dropdown">
+                            <p class="figure-caption">Figure 12: Recipient Owner Selection</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 5: Upload Document File</h4>
+                        <ol>
+                            <li>Click on the <strong>File</strong> upload button or drag and drop area</li>
+                            <li>Browse your computer to select the document file</li>
+                            <li>Supported file formats:
+                                <ul>
+                                    <li>DOC, DOCX (Word documents)</li>
+                                    <li>PDF (Portable Document Format)</li>
+                                    <li>XLS, XLSX (Excel spreadsheets)</li>
+                                    <li>PPT, PPTX (PowerPoint presentations)</li>
+                                    <li>TXT (Text files)</li>
+                                    <li>CSV (Comma-separated values)</li>
+                                    <li>RTF (Rich Text Format)</li>
+                                    <li>ODT (OpenDocument Text)</li>
+                                </ul>
+                            </li>
+                            <li>Maximum file size: 50MB</li>
+                            <li>Once selected, the file name will appear</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/file-upload-field.png" alt="File Upload Field">
+                            <p class="figure-caption">Figure 13: Document File Upload Interface</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 6: Review and Submit</h4>
+                        <ol>
+                            <li>Review all the information you've entered</li>
+                            <li>Verify that:
+                                <ul>
+                                    <li>All required fields are filled</li>
+                                    <li>The correct receiving department is selected</li>
+                                    <li>The correct recipient owner is selected</li>
+                                    <li>The correct file is uploaded</li>
+                                </ul>
+                            </li>
+                            <li>Click the <strong>Register Document</strong> or <strong>Submit</strong> button</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/submit-document-button.png" alt="Submit Button">
+                            <p class="figure-caption">Figure 14: Register/Submit Document Button</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 7: Confirmation</h4>
+                        <ol>
+                            <li>After successful submission, you will see a confirmation message</li>
+                            <li>The document will be registered in the system</li>
+                            <li>A QR code will be generated for the document</li>
+                            <li>The document will be routed according to the workflow:
+                                <ul>
+                                    <li>If sending to the same department: Goes directly to the recipient owner</li>
+                                    <li>If sending to a different department: Goes to the department handler first</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/document-registration-success.png" alt="Document Registration Success">
+                            <p class="figure-caption">Figure 15: Document Registration Success Message</p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="viewing-documents">
+                    <h2>Viewing My Documents</h2>
+
+                    <div class="step">
+                        <h4>Step 1: Access My Documents</h4>
+                        <ol>
+                            <li>From the Owner Dashboard, click on <strong>"My Documents"</strong> in the navigation menu</li>
+                            <li>This will show all documents you have uploaded</li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/my-documents-menu.png" alt="My Documents Menu">
+                            <p class="figure-caption">Figure 16: My Documents Navigation Menu</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: View Document List</h4>
+                        <p>The My Documents page displays:</p>
+                        <ul>
+                            <li>Document title</li>
+                            <li>Document type</li>
+                            <li>Status</li>
+                            <li>Receiving department</li>
+                            <li>Date created</li>
+                            <li>Actions (View, Update, Archive, Delete)</li>
+                        </ul>
+                        <div class="figure">
+                            <img src="images/manual/my-documents-list.png" alt="My Documents List">
+                            <p class="figure-caption">Figure 17: List of Uploaded Documents</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: View Document Details</h4>
+                        <ol>
+                            <li>Click on a document title or the <strong>View</strong> button</li>
+                            <li>This will show:
+                                <ul>
+                                    <li>Full document details</li>
+                                    <li>Document status and history</li>
+                                    <li>QR code for tracking</li>
+                                    <li>Download option</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        <div class="figure">
+                            <img src="images/manual/document-details-view.png" alt="Document Details View">
+                            <p class="figure-caption">Figure 18: Document Details Page</p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="managing-documents">
+                    <h2>Managing Documents</h2>
+
+                    <h3>Viewing Incoming Documents</h3>
+                    <ol>
+                        <li>From the dashboard, click on <strong>"Incoming Documents"</strong></li>
+                        <li>View documents that have been sent to you</li>
+                        <li>Click <strong>Receive</strong> to accept a document</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/incoming-documents.png" alt="Incoming Documents">
+                        <p class="figure-caption">Figure 19: Incoming Documents List</p>
+                    </div>
+
+                    <h3>Viewing Released Documents</h3>
+                    <ol>
+                        <li>Click on <strong>"Released Documents"</strong> in the navigation</li>
+                        <li>View all documents you have sent to other departments</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/released-documents.png" alt="Released Documents">
+                        <p class="figure-caption">Figure 20: Released Documents List</p>
+                    </div>
+
+                    <h3>Viewing Documents for Review</h3>
+                    <ol>
+                        <li>Click on <strong>"For Review"</strong> in the navigation</li>
+                        <li>View documents that require your review</li>
+                        <li>You can accept or decline documents for review</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/documents-for-review.png" alt="Documents for Review">
+                        <p class="figure-caption">Figure 21: Documents Pending Review</p>
+                    </div>
+
+                    <h3>Archiving Documents</h3>
+                    <ol>
+                        <li>Navigate to a document you want to archive</li>
+                        <li>Click the <strong>Archive</strong> button</li>
+                        <li>The document will be moved to the archived section</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/archive-document.png" alt="Archive Document">
+                        <p class="figure-caption">Figure 22: Archive Document Action</p>
+                    </div>
+
+                    <h3>Viewing Archived Documents</h3>
+                    <ol>
+                        <li>Click on <strong>"Archived Documents"</strong> in the navigation</li>
+                        <li>View all your archived documents</li>
+                        <li>You can unarchive documents if needed</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/archived-documents.png" alt="Archived Documents">
+                        <p class="figure-caption">Figure 23: Archived Documents List</p>
+                    </div>
+
+                    <h3>Viewing Completed Documents</h3>
+                    <ol>
+                        <li>Click on <strong>"Completed Documents"</strong> in the navigation</li>
+                        <li>View all documents that have been completed</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/completed-documents.png" alt="Completed Documents">
+                        <p class="figure-caption">Figure 24: Completed Documents List</p>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="additional-features">
+                    <h2>Additional Features</h2>
+
+                    <h3>Profile Management</h3>
+                    <ol>
+                        <li>Click on your profile icon or name in the top navigation</li>
+                        <li>Update your profile information</li>
+                        <li>Change your profile picture</li>
+                        <li>Update your password (if available)</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/profile-management.png" alt="Profile Management">
+                        <p class="figure-caption">Figure 25: User Profile Management</p>
+                    </div>
+
+                    <h3>Notifications</h3>
+                    <ol>
+                        <li>Check the notification bell icon in the top navigation</li>
+                        <li>View system notifications about:
+                            <ul>
+                                <li>Document status changes</li>
+                                <li>New incoming documents</li>
+                                <li>Document assignments</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/notifications.png" alt="Notifications">
+                        <p class="figure-caption">Figure 26: System Notifications</p>
+                    </div>
+
+                    <h3>Document Tracking via QR Code</h3>
+                    <ol>
+                        <li>Each document has a unique QR code</li>
+                        <li>Scan the QR code to quickly access document details</li>
+                        <li>QR codes can be scanned even without logging in (for authorized access)</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/qr-code.png" alt="QR Code">
+                        <p class="figure-caption">Figure 27: Document QR Code for Tracking</p>
+                    </div>
+
+                    <h3>Logout</h3>
+                    <ol>
+                        <li>Click on your profile menu</li>
+                        <li>Select <strong>Logout</strong></li>
+                        <li>You will be logged out and redirected to the login page</li>
+                    </ol>
+                    <div class="figure">
+                        <img src="images/manual/logout.png" alt="Logout">
+                        <p class="figure-caption">Figure 28: Logout Option</p>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="troubleshooting">
+                    <h2>Troubleshooting</h2>
+
+                    <h3>Login Issues</h3>
+                    <div class="troubleshooting-item">
+                        <strong>Problem</strong>: Cannot log in with correct credentials
+                        <p><strong>Solution</strong>:</p>
+                        <ul>
+                            <li>Verify your email and password are correct</li>
+                            <li>Check if your account is active (contact administrator)</li>
+                            <li>Clear browser cache and cookies</li>
+                            <li>Try a different browser</li>
+                        </ul>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <strong>Problem</strong>: "Account has been deactivated" message
+                        <p><strong>Solution</strong>: Contact your system administrator to reactivate your account</p>
+                    </div>
+
+                    <h3>Document Upload Issues</h3>
+                    <div class="troubleshooting-item">
+                        <strong>Problem</strong>: File upload fails
+                        <p><strong>Solution</strong>:</p>
+                        <ul>
+                            <li>Check file size (must be under 50MB)</li>
+                            <li>Verify file format is supported</li>
+                            <li>Check your internet connection</li>
+                            <li>Try uploading again</li>
+                        </ul>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <strong>Problem</strong>: Cannot select recipient owner
+                        <p><strong>Solution</strong>:</p>
+                        <ul>
+                            <li>Make sure you've selected a receiving department first</li>
+                            <li>Verify the department has owners assigned</li>
+                            <li>Refresh the page and try again</li>
+                        </ul>
+                    </div>
+
+                    <h3>General Issues</h3>
+                    <div class="troubleshooting-item">
+                        <strong>Problem</strong>: Page not loading
+                        <p><strong>Solution</strong>:</p>
+                        <ul>
+                            <li>Check your internet connection</li>
+                            <li>Clear browser cache</li>
+                            <li>Try refreshing the page (F5 or Ctrl+R)</li>
+                            <li>Contact system administrator if problem persists</li>
+                        </ul>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <strong>Problem</strong>: Features not appearing
+                        <p><strong>Solution</strong>:</p>
+                        <ul>
+                            <li>Verify you're logged in with the correct role</li>
+                            <li>Some features are role-specific</li>
+                            <li>Contact administrator if you believe you should have access</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="contact-support">
+                    <h2>Contact and Support</h2>
+                    <div class="contact-info">
+                        <p>For technical support or questions about the Document Tracking System:</p>
+                        <p>📧 <strong>Email</strong>: mjaenidoyvillar@gmail.com</p>
+                        <p>🏫 <strong>Institution</strong>: College of Information Technology, DMMMSU Mid-La Union Campus</p>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="document-version">
+                    <h2>Document Version</h2>
+                    <div class="version-info">
+                        <p><strong>Version</strong>: 1.0</p>
+                        <p><strong>Last Updated</strong>: January 2025</p>
+                        <p><strong>System</strong>: Document Tracking System (DTS)</p>
+                    </div>
+                </section>
+
+                <hr>
+
+                <section id="notes">
+                    <h2>Notes</h2>
+                    <div class="notes">
+                        <ul>
+                            <li>All screenshots in this manual are placeholders. Replace them with actual system screenshots when available.</li>
+                            <li>Image paths should be updated to match your actual image storage location.</li>
+                            <li>This manual covers the basic workflow. Advanced features may require additional documentation.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr>
+
+                <footer style="text-align: center; padding: 2rem; color: #666;">
+                    <p><strong>End of User Manual</strong></p>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+
